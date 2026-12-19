@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Julia Breyer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OKR Check-in</title>
+<style>
+                                                                         
+                                                                                                            
+  :root {
+    --grund: #F7F7FC;
+    --weiss: #FFFFFF;
+    --lavendel: #E3E6F2;
+    --blau: #36349D;
+    --blau-10: #EEEEF9;
+    --blau-20: #C5C4EA;
+    --blau-60: #5957B4;
+    --text: #0D0C2B;
+    --text-2: #4A4869;
+    --text-leise: #5B5985;
+    --linie: rgba(54, 52, 157, .16);
+    --linie-stark: rgba(54, 52, 157, .35);
+    --feldkante: #7A78BC;
+    --minze: #4DFFB0;
+    --kirsche: #DB0045;
+    --kirsche-text: #C4003F;
+    --display: 'Open Sans', system-ui, sans-serif;
+    --body: 'BundesSans', 'Open Sans', system-ui, sans-serif;
+                                                  
+    --k5: #4DFFB0;
+    --k4: #B8F5DA;
+    --k3: #FFE28A;
+    --k2: #FFB37A;
+    --k1: #FF7A7A;
+    --kfertig: #C9C8EA;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--body); color: var(--text); background: var(--grund); line-height: 1.5; font-size: 15px; -webkit-font-smoothing: antialiased; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--blau); outline-offset: 2px; }
+
+  .seite { max-width: 1100px; margin: 0 auto; padding: 48px 24px 140px; }
+
+                                                      
+  .knopf { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--blau); color: var(--weiss); font-family: var(--display); font-weight: 600; font-size: 15px; white-space: nowrap; text-decoration: none; transition: background-color .2s; }
+  .knopf:hover { background: var(--blau-60); }
+  .knopf:disabled { background: var(--blau-10); color: var(--text-leise); cursor: default; }
+  .knopf.rand { background: var(--weiss); color: var(--blau); border: 1px solid var(--blau); border-radius: 6px; }
+  .knopf.rand:hover { background: var(--blau-10); }
+  .weg { display: inline-flex; align-items: center; border: 0; background: none; padding: 0; font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--text-leise); text-decoration: none; }
+  .weg:hover { color: var(--blau); }
+
+                         
+  .marke { display: inline-flex; margin-bottom: 24px; }
+  h1 { font-family: var(--display); font-weight: 700; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em; color: var(--blau); margin-bottom: 16px; }
+  .kopfsatz { font-family: var(--display); font-weight: 300; font-size: 25px; line-height: 1.35; color: var(--text); max-width: 34ch; margin-bottom: 48px; }
+  .start h2 { font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; color: var(--blau); margin-bottom: 16px; }
+  .start-raster { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: start; }
+  .start .knopf { height: 48px; padding: 0 26px; }
+  .start-aktionen { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 24px; }
+  .leise { font-size: 15px; color: var(--text-leise); margin-top: 16px; }
+  #ablage { padding: 8px 12px; margin-left: -12px; border-radius: 6px; transition: background .2s; }
+  #ablage.drueber { background: var(--blau-10); color: var(--blau); }
+
+  .sp-datei { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; gap: 16px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--linie); background: none; padding: 12px 8px; }
+  .sp-datei:first-child { border-top: 1px solid var(--linie); }
+  .sp-datei:hover { background: var(--blau-10); }
+  .sp-datei .name { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--text); overflow-wrap: anywhere; }
+  .sp-datei .wert { font-size: 13px; color: var(--text-leise); white-space: nowrap; }
+  .sp-datei .los { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--blau); }
+  .sp-leer { font-size: 17.5px; color: var(--text-2); }
+
+  .start-hilfe { padding-top: 4px; }
+  .schritte { list-style: none; counter-reset: schritt; margin-bottom: 24px; }
+  .schritte li { counter-increment: schritt; display: grid; grid-template-columns: 32px 1fr; padding: 12px 0; border-top: 1px solid var(--linie); font-size: 17.5px; line-height: 1.45; }
+  .schritte li:last-child { border-bottom: 1px solid var(--linie); }
+  .schritte li::before { content: counter(schritt); font-family: var(--display); font-weight: 700; color: var(--blau); }
+  .hinweise { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--linie); }
+  .hinweise summary { font-family: var(--display); font-weight: 600; font-size: 17.5px; color: var(--blau); cursor: pointer; }
+  .hinweise dl { margin-top: 8px; }
+  .hinweise dt { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--text); margin-top: 16px; }
+  .hinweise dd, .hinweise p { font-size: 15px; color: var(--text-2); }
+  .hinweise p { margin-top: 16px; }
+
+  .urheber { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--linie); font-size: 15px; color: var(--text-leise); }
+  .urheber a { color: var(--blau); }
+  .meldung { margin-top: 16px; padding: 12px 16px; background: var(--weiss); color: var(--text); border-left: 4px solid var(--kirsche); font-size: 15px; }
+  .meldung.info { border-left-color: var(--blau); }
+  .meldung:empty { display: none; }
+
+              
+  .kopf { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--linie); margin-bottom: 32px; font-size: 15px; color: var(--text-leise); }
+  .kopf .datei { font-family: var(--display); font-weight: 600; color: var(--blau); }
+  .kopf select { border: 0; background: transparent; color: var(--text-2); }
+  .kopf .rechts { margin-left: auto; }
+  h2.titel { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .zyklus { color: var(--text-2); margin-bottom: 32px; }
+
+  .ci-wahl { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px 24px; background: var(--blau-10); margin-bottom: 32px; }
+  .ci-wahl label { font-family: var(--display); font-weight: 600; }
+  .ci-wahl input[type=date] { height: 40px; border: 1px solid var(--feldkante); background: var(--weiss); padding: 0 12px; border-radius: 6px; }
+  .ci-wahl input[type=date]:focus { outline: none; border-color: var(--blau); box-shadow: inset 0 0 0 1px var(--blau); }
+  .ci-wahl .info { color: var(--text-2); }
+
+  .legende { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-leise); margin-bottom: 16px; }
+  .legende span { display: inline-flex; align-items: center; gap: 8px; }
+
+  .objective { margin-top: 32px; }
+  .objective:first-of-type { margin-top: 0; }
+  .o-zeile { display: grid; grid-template-columns: 56px 1fr; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--linie-stark); }
+  .o-nr { font-family: var(--display); font-weight: 800; color: var(--blau); }
+  .o-text { font-family: var(--display); font-weight: 700; font-size: 17px; }
+
+  input.still, textarea.still { width: 100%; border: 1px solid transparent; background: transparent; padding: 2px 6px; margin-left: -7px; border-radius: 6px; }
+  input.still:hover, textarea.still:hover { border-color: var(--linie-stark); }
+  input.still:focus, textarea.still:focus { outline: none; border-color: var(--blau); box-shadow: inset 0 0 0 1px var(--blau); background: var(--weiss); }
+  textarea.still { resize: none; field-sizing: content; min-height: 0; display: block; line-height: 1.4; }
+  input.still::placeholder, textarea.still::placeholder { color: var(--text-leise); font-weight: 400; opacity: 1; }
+
+  .kr { border-bottom: 1px solid var(--linie); }
+  .kr-zeile { display: grid; grid-template-columns: 56px 1fr 120px auto 40px 16px; gap: 12px; align-items: center; width: 100%; text-align: left; border: 0; background: none; padding: 12px 0; }
+  .kr-zeile:hover .kr-text { color: var(--blau); }
+  .pfeil svg { display: block; width: 16px; height: 16px; fill: none; stroke: var(--blau); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  .kr.auf .pfeil svg { transform: rotate(180deg); }
+  .kr.auf .kr-zeile:hover { background: var(--blau-10); }
+  .loeschfrage span { color: var(--text); }
+  .fuss.loeschfrage .knopf { margin-left: 0; color: var(--kirsche-text); border-color: var(--kirsche-text); }
+  .kr-nr { color: var(--text-leise); font-variant-numeric: tabular-nums; }
+  .kr-text.leer { color: var(--text-leise); }
+  .kr-owner { color: var(--text-2); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .verlauf { display: flex; gap: 4px; }
+  .feld { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; font-family: var(--display); border: 1px solid var(--linie); color: var(--text); }
+  .feld[data-k] { border-color: transparent; }
+  .feld.gross { width: 32px; height: 32px; font-size: 15px; }
+  .feld.gross:not([data-k]) { border-style: dashed; border-color: var(--linie-stark); }
+  [data-k="5"] { background: var(--k5); }
+  [data-k="4"] { background: var(--k4); }
+  [data-k="3"] { background: var(--k3); }
+  [data-k="2"] { background: var(--k2); }
+  [data-k="1"] { background: var(--k1); }
+  [data-k="✓"] { background: var(--kfertig); }
+
+  .kr-offen { display: none; padding: 4px 0 24px 68px; }
+  .kr.auf .kr-offen { display: block; }
+                                                                                                   
+  .kr.auf { background: var(--weiss); box-shadow: inset 4px 0 0 var(--blau); margin: 0 -24px; padding: 0 24px; border-bottom-color: var(--linie-stark); }
+
+  .etikett { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--text); margin-bottom: 8px; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .vorher { padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--linie); }
+  .vorher-kopf { font-size: 13px; color: var(--text-leise); margin-bottom: 8px; }
+  .vorher .etikett { margin-bottom: 4px; }
+  .alt-text { color: var(--text-2); white-space: pre-wrap; }
+  .alt-text.nichts { color: var(--text-leise); }
+
+  .konfidenz { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .konfidenz button { width: 132px; padding: 8px 4px; border: 1px solid var(--feldkante); background: var(--weiss); border-radius: 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .konfidenz button b { font-family: var(--display); font-size: 17px; line-height: 1.2; }
+  .konfidenz button small { font-size: 13px; color: var(--text-2); line-height: 1.2; white-space: nowrap; }
+  .konfidenz button:hover { border-color: var(--blau-60); }
+  .konfidenz button.an { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  .konfidenz button.an[data-wert="5"] { background: var(--k5); }
+  .konfidenz button.an[data-wert="4"] { background: var(--k4); }
+  .konfidenz button.an[data-wert="3"] { background: var(--k3); }
+  .konfidenz button.an[data-wert="2"] { background: var(--k2); }
+  .konfidenz button.an[data-wert="1"] { background: var(--k1); }
+  .konfidenz button.an[data-wert="✓"] { background: var(--kfertig); }
+  .texte label { display: block; }
+  .texte textarea { width: 100%; min-height: 80px; resize: vertical; border: 1px solid var(--feldkante); border-radius: 6px; padding: 9px 12px; background: var(--weiss); line-height: 1.45; }
+  .texte textarea:hover { border-color: var(--blau-60); }
+  .texte textarea:focus { outline: none; border-color: var(--blau); box-shadow: inset 0 0 0 1px var(--blau); }
+  .texte textarea::placeholder { color: var(--text-leise); opacity: 1; }
+  .stamm { display: grid; grid-template-columns: 1fr 160px 180px; gap: 16px; align-items: end; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--linie); }
+  .stamm label span { display: block; font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--text); margin-bottom: 4px; }
+  .stamm select { -webkit-appearance: none; appearance: none; height: 40px; width: 100%; border: 1px solid var(--feldkante); border-radius: 6px; padding: 0 36px 0 12px; background: var(--weiss) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%2336349D' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 12px; }
+  .stamm select:focus { outline: none; border-color: var(--blau); box-shadow: inset 0 0 0 1px var(--blau); }
+  .stamm.oben { margin: 0 0 24px; padding: 0 0 16px; border-top: 0; border-bottom: 1px solid var(--linie); }
+  .fuss { margin-top: 16px; display: flex; align-items: center; gap: 16px; }
+  .fuss .knopf { margin-left: auto; }
+  .fuss:not(.loeschfrage) { gap: 4px; }
+  .symbol { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; border-radius: 6px; background: none; color: var(--text-leise); }
+  .symbol:hover { background: var(--blau-10); color: var(--blau); }
+  .symbol svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fuss .symbol:first-child { margin-left: -12px; }
+
+  .mehr-kr { padding: 12px 0 0 68px; }
+
+                    
+  .leiste { position: fixed; left: 0; right: 0; bottom: 0; background: var(--weiss); border-top: 1px solid var(--linie-stark); }
+  .leiste-innen { max-width: 1100px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .leiste .stand { color: var(--text-2); margin-right: auto; }
+  .leiste .stand.offen { color: var(--text); font-weight: 600; font-family: var(--display); }
+  .leiste .meldung { margin: 0; flex-basis: 100%; background: var(--grund); }
+  .leiste .meldung button { margin-left: 12px; border: 0; background: none; color: var(--blau); font-family: var(--display); font-weight: 600; text-decoration: underline; }
+
+  [hidden] { display: none !important; }
+
+  @media (max-width: 960px) {
+    .start-raster { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 720px) {
+    .seite { padding: 24px 16px 180px; }
+    h1 { font-size: 40px; }
+    .kopfsatz { font-size: 20px; margin-bottom: 32px; }
+    .start h2 { font-size: 24px; }
+    .sp-datei { grid-template-columns: 1fr auto; }
+    .sp-datei .wert { grid-column: 1; grid-row: 2; }
+    .kr-zeile { grid-template-columns: 40px 1fr 32px 16px; }
+    .kr-owner, .verlauf { display: none; }
+    .kr-offen { padding-left: 0; }
+    .zwei, .stamm { grid-template-columns: 1fr; }
+    .zwei { gap: 16px; }
+    .kr.auf { margin: 0 -16px; padding: 0 16px; }
+    .konfidenz { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .konfidenz button { width: auto; }
+    .o-zeile { grid-template-columns: 40px 1fr; }
+    .mehr-kr { padding-left: 40px; }
+    .leiste-innen { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<main class="seite">
+
+  <section id="start" class="start">
+    <a class="weg marke" href="https://www.okr-werkstatt.org/werkzeugkoffer.html">← Werkzeugkoffer der OKR-Werkstatt</a>
+    <h1>OKR Check-in</h1>
+    <p class="kopfsatz">Tragt euren Check-in hier ein. Das Werkzeug speichert direkt in eure Excel, ohne Server und ohne Konto.</p>
+
+    <div class="start-raster">
+      <div class="start-haupt">
+        <h2>Welche Tabelle öffnet ihr?</h2>
+        <div id="sp-bereich" hidden><div id="sp-dateien"></div></div>
+        <div class="start-aktionen">
+          <button class="knopf" id="oeffnen" type="button">Excel-Datei öffnen</button>
+          <a class="weg" href="https://www.okr-werkstatt.org/assets/downloads/OKR-Tracking.xlsx">Leere Vorlage herunterladen</a>
+        </div>
+        <input type="file" id="datei-input" accept=".xlsx" hidden>
+        <p class="leise" id="ablage">Ihr könnt die Datei auch einfach in dieses Fenster ziehen.</p>
+        <div class="meldung" id="start-meldung" role="alert"></div>
+        <details class="hinweise">
+          <summary>Wohin mit den Dateien?</summary>
+          <dl>
+            <dt>Ihr nutzt SharePoint?</dt>
+            <dd>Nehmt die Datei OKR-Check-in.aspx. Ladet sie zusammen mit eurer Excel in eine Bibliothek. Öffnet das Werkzeug dort mit einem Klick.</dd>
+            <dt>Ihr habt ein Laufwerk oder einen synchronisierten Ordner?</dt>
+            <dd>Legt beide Dateien dort ab. Öffnet das Werkzeug in Edge oder Chrome.</dd>
+            <dt>Ihr habt nichts davon?</dt>
+            <dd>Legt beide Dateien auf euren Rechner. Wer den Check-in leitet, hat die Dateien.</dd>
+          </dl>
+          <p>Ist eure Excel gerade in Excel geöffnet? Dann schließt sie vor dem Speichern. Sonst kann das Werkzeug nicht in die Datei schreiben.</p>
+          <p>Tragt den Check-in an einem einzigen Rechner ein. Speichern zwei Personen gleichzeitig, überschreiben sie sich gegenseitig.</p>
+        </details>
+      </div>
+
+      <aside class="start-hilfe">
+        <h2>So geht’s</h2>
+        <ol class="schritte">
+          <li>Legt das Werkzeug und eure Excel in denselben Ordner.</li>
+          <li>Öffnet im Check-in das Werkzeug und teilt euren Bildschirm.</li>
+          <li>Geht die Key Results der Reihe nach durch.</li>
+          <li>Klickt am Ende auf „Speichern“.</li>
+        </ol>
+      </aside>
+    </div>
+
+    <p class="urheber">Entwickelt von Julia Breyer für die <a href="https://www.okr-werkstatt.org/">OKR-Werkstatt</a>.</p>
+  </section>
+
+  <section id="arbeit" hidden>
+    <div class="kopf">
+      <span class="datei" id="dateiname"></span>
+      <label>Blatt <select id="blatt"></select></label>
+      <span class="rechts"><button class="weg" id="andere" type="button">Andere Datei öffnen</button></span>
+    </div>
+
+    <h2 class="titel" id="titel"></h2>
+    <div class="zyklus" id="zyklus"></div>
+
+    <div class="ci-wahl">
+      <label for="ci-datum">Check-in vom</label>
+      <input type="date" id="ci-datum">
+      <span class="info" id="ci-info"></span>
+    </div>
+
+    <div class="legende" id="legende"></div>
+    <div id="liste"></div>
+  </section>
+
+</main>
+
+<div class="leiste" id="leiste" hidden>
+  <div class="leiste-innen">
+    <span class="stand" id="stand">Keine Änderungen</span>
+    <button class="weg" id="kopie" type="button">Kopie herunterladen</button>
+    <button class="knopf" id="speichern" type="button" disabled>In die Datei speichern</button>
+    <div class="meldung" id="leiste-meldung" role="alert"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+                                                                                                     
+
+  function zipLesen(puffer) {
+    var b = new Uint8Array(puffer);
+    var dv = new DataView(puffer);
+    var ende = -1;
+    for (var i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { ende = i; break; }
+    }
+    if (ende < 0) throw new Error('keinzip');
+    var anzahl = dv.getUint16(ende + 10, true);
+    var pos = dv.getUint32(ende + 16, true);
+    var eintraege = [];
+    var dec = new TextDecoder('utf-8');
+    for (var n = 0; n < anzahl; n++) {
+      if (dv.getUint32(pos, true) !== 0x02014b50) throw new Error('keinzip');
+      var methode = dv.getUint16(pos + 10, true);
+      var zeit = dv.getUint16(pos + 12, true);
+      var datum = dv.getUint16(pos + 14, true);
+      var crc = dv.getUint32(pos + 16, true);
+      var gepackt = dv.getUint32(pos + 20, true);
+      var groesse = dv.getUint32(pos + 24, true);
+      var nLen = dv.getUint16(pos + 28, true);
+      var xLen = dv.getUint16(pos + 30, true);
+      var kLen = dv.getUint16(pos + 32, true);
+      var lokal = dv.getUint32(pos + 42, true);
+      var name = dec.decode(b.subarray(pos + 46, pos + 46 + nLen));
+      var start = lokal + 30 + dv.getUint16(lokal + 26, true) + dv.getUint16(lokal + 28, true);
+      eintraege.push({ name: name, methode: methode, zeit: zeit, datum: datum, crc: crc, gepackt: gepackt, groesse: groesse, roh: b.subarray(start, start + gepackt) });
+      pos += 46 + nLen + xLen + kLen;
+    }
+    return eintraege;
+  }
+
+  async function stromLesen(daten, strom) {
+    var antwort = new Response(new Blob([daten]).stream().pipeThrough(strom));
+    return new Uint8Array(await antwort.arrayBuffer());
+  }
+
+  async function eintragText(e) {
+    var daten = e.methode === 0 ? e.roh : await stromLesen(e.roh, new DecompressionStream('deflate-raw'));
+    return new TextDecoder('utf-8').decode(daten);
+  }
+
+  var CRC_TABELLE = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(d) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < d.length; i++) c = CRC_TABELLE[(c ^ d[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+                                                                               
+  async function zipSchreiben(eintraege, geaendert) {
+    var enc = new TextEncoder();
+    var teile = [], verzeichnis = [], versatz = 0;
+    var jetzt = new Date();
+    var dosZeit = (jetzt.getHours() << 11) | (jetzt.getMinutes() << 5) | (jetzt.getSeconds() >> 1);
+    var dosDatum = ((jetzt.getFullYear() - 1980) << 9) | ((jetzt.getMonth() + 1) << 5) | jetzt.getDate();
+    for (var i = 0; i < eintraege.length; i++) {
+      var e = eintraege[i];
+      var m = { methode: e.methode, zeit: e.zeit, datum: e.datum, crc: e.crc, gepackt: e.gepackt, groesse: e.groesse, roh: e.roh };
+      if (geaendert.has(e.name)) {
+        var klar = geaendert.get(e.name);
+        var roh = await stromLesen(klar, new CompressionStream('deflate-raw'));
+        m = { methode: 8, zeit: dosZeit, datum: dosDatum, crc: crc32(klar), gepackt: roh.length, groesse: klar.length, roh: roh };
+      }
+      var name = enc.encode(e.name);
+      var kopf = new DataView(new ArrayBuffer(30));
+      kopf.setUint32(0, 0x04034b50, true);
+      kopf.setUint16(4, 20, true);
+      kopf.setUint16(6, 0x0800, true);
+      kopf.setUint16(8, m.methode, true);
+      kopf.setUint16(10, m.zeit, true);
+      kopf.setUint16(12, m.datum, true);
+      kopf.setUint32(14, m.crc, true);
+      kopf.setUint32(18, m.gepackt, true);
+      kopf.setUint32(22, m.groesse, true);
+      kopf.setUint16(26, name.length, true);
+      kopf.setUint16(28, 0, true);
+      var z = new DataView(new ArrayBuffer(46));
+      z.setUint32(0, 0x02014b50, true);
+      z.setUint16(4, 20, true);
+      z.setUint16(6, 20, true);
+      z.setUint16(8, 0x0800, true);
+      z.setUint16(10, m.methode, true);
+      z.setUint16(12, m.zeit, true);
+      z.setUint16(14, m.datum, true);
+      z.setUint32(16, m.crc, true);
+      z.setUint32(20, m.gepackt, true);
+      z.setUint32(24, m.groesse, true);
+      z.setUint16(28, name.length, true);
+      z.setUint32(42, versatz, true);
+      teile.push(new Uint8Array(kopf.buffer), name, m.roh);
+      verzeichnis.push(new Uint8Array(z.buffer), name);
+      versatz += 30 + name.length + m.roh.length;
+    }
+    var vGroesse = verzeichnis.reduce(function (s, t) { return s + t.length; }, 0);
+    var schluss = new DataView(new ArrayBuffer(22));
+    schluss.setUint32(0, 0x06054b50, true);
+    schluss.setUint16(8, eintraege.length, true);
+    schluss.setUint16(10, eintraege.length, true);
+    schluss.setUint32(12, vGroesse, true);
+    schluss.setUint32(16, versatz, true);
+    return new Blob(teile.concat(verzeichnis, [new Uint8Array(schluss.buffer)]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+
+                                                    
+
+  var NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  var NS_R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  var PLATZHALTER = /^(kr text eingeben|objective text eingeben|objective \d+|key result \d+)$/i;
+  var KONFIDENZ = [
+    { wert: '5', wort: 'sehr wahrscheinlich' },
+    { wert: '4', wort: 'wahrscheinlich' },
+    { wert: '3', wort: 'unsicher' },
+    { wert: '2', wort: 'eher nicht' },
+    { wert: '1', wort: 'sicher nicht' },
+    { wert: '✓', wort: 'abgeschlossen' }
+  ];
+  var STATUS = ['offen', 'in Bearbeitung', 'abgeschlossen'];
+
+  function xml(text) { return new DOMParser().parseFromString(text, 'application/xml'); }
+  function kinder(el, name) { return Array.prototype.filter.call(el.childNodes, function (k) { return k.nodeType === 1 && k.localName === name; }); }
+  function kind(el, name) { return kinder(el, name)[0] || null; }
+
+  function spalteZahl(b) { var n = 0; for (var i = 0; i < b.length; i++) n = n * 26 + (b.charCodeAt(i) - 64); return n; }
+  function spalteBuchstabe(n) { var s = ''; while (n > 0) { var r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); } return s; }
+  function zelleTeilen(ref) { var m = /^([A-Z]+)(\d+)$/.exec(ref); return { spalte: spalteZahl(m[1]), zeile: +m[2] }; }
+
+  function textVon(el) {
+                                                                        
+    var s = '';
+    (function lauf(k) {
+      Array.prototype.forEach.call(k.childNodes, function (c) {
+        if (c.nodeType !== 1 || c.localName === 'rPh') return;
+        if (c.localName === 't') s += c.textContent; else lauf(c);
+      });
+    })(el);
+    return s;
+  }
+
+  function zellwert(c, geteilt) {
+    var t = c.getAttribute('t');
+    if (t === 'inlineStr') { var is = kind(c, 'is'); return is ? textVon(is) : ''; }
+    var v = kind(c, 'v');
+    if (!v) return null;
+    if (t === 's') return geteilt[+v.textContent] || '';
+    if (t === 'str' || t === 'e') return v.textContent;
+    if (t === 'b') return v.textContent === '1';
+    var zahl = Number(v.textContent);
+    return isNaN(zahl) ? v.textContent : zahl;
+  }
+
+                                       
+  var EPOCHE = Date.UTC(1899, 11, 30);
+  function isoZuSerie(iso) { var p = iso.split('-'); return Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - EPOCHE) / 86400000); }
+  function serieZuIso(n) { return new Date(EPOCHE + Math.round(n) * 86400000).toISOString().slice(0, 10); }
+  function serieKurz(n) { var p = serieZuIso(n).split('-'); return p[2] + '.' + p[1] + '.'; }
+  function serieLang(n) { var p = serieZuIso(n).split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+  function heuteIso() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function kopfDatum(w) {
+    if (typeof w === 'number' && w > 1000) return Math.floor(w);
+    if (typeof w === 'string') {
+      var m = /^\s*(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})\s*$/.exec(w);
+      if (m) { var j = +m[3] < 100 ? 2000 + +m[3] : +m[3]; return isoZuSerie(j + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0')); }
+    }
+    return null;
+  }
+
+  async function mappeLesen(puffer) {
+    var eintraege = zipLesen(puffer);
+    var nachName = {};
+    eintraege.forEach(function (e) { nachName[e.name] = e; });
+    if (!nachName['xl/workbook.xml']) throw new Error('keinexcel');
+    var mappe = xml(await eintragText(nachName['xl/workbook.xml']));
+    var bez = xml(await eintragText(nachName['xl/_rels/workbook.xml.rels']));
+    var ziele = {};
+    Array.prototype.forEach.call(bez.getElementsByTagName('Relationship'), function (r) {
+      var z = r.getAttribute('Target');
+      ziele[r.getAttribute('Id')] = z.charAt(0) === '/' ? z.slice(1) : 'xl/' + z;
+    });
+    var geteilt = [];
+    if (nachName['xl/sharedStrings.xml']) {
+      var ss = xml(await eintragText(nachName['xl/sharedStrings.xml']));
+      geteilt = Array.prototype.map.call(ss.getElementsByTagNameNS(NS, 'si'), textVon);
+    }
+    var blaetter = [];
+    var liste = mappe.getElementsByTagNameNS(NS, 'sheet');
+    for (var i = 0; i < liste.length; i++) {
+      var pfad = ziele[liste[i].getAttributeNS(NS_R, 'id')];
+      if (!pfad || !nachName[pfad]) continue;
+      var b = blattLesen(liste[i].getAttribute('name'), pfad, xml(await eintragText(nachName[pfad])), geteilt);
+      if (b) blaetter.push(b);
+    }
+    return { eintraege: eintraege, blaetter: blaetter };
+  }
+
+  function blattLesen(name, pfad, doc, geteilt) {
+    var werte = {};
+    var daten = doc.getElementsByTagNameNS(NS, 'sheetData')[0];
+    if (!daten) return null;
+    var maxZeile = 0, maxSpalte = 0;
+    Array.prototype.forEach.call(daten.getElementsByTagNameNS(NS, 'c'), function (c) {
+      var ref = c.getAttribute('r');
+      if (!ref) return;
+      var w = zellwert(c, geteilt);
+      var p = zelleTeilen(ref);
+      werte[ref] = w;
+      if (w !== null && w !== '') { maxZeile = Math.max(maxZeile, p.zeile); maxSpalte = Math.max(maxSpalte, p.spalte); }
+    });
+    var kopfZeile = 0;
+    for (var z = 1; z <= Math.min(maxZeile, 40); z++) {
+      if (String(werte['A' + z] || '').trim() === 'Nr.') { kopfZeile = z; break; }
+    }
+    if (!kopfZeile) return null;
+    var paare = [];
+    for (var s = 5; s < 200; s += 2) {
+      var k = werte[spalteBuchstabe(s + 1) + kopfZeile];
+      if (String(k || '').trim().toLowerCase() !== 'kommentar') break;
+      var d = kopfDatum(werte[spalteBuchstabe(s) + kopfZeile]);
+      paare.push({ index: paare.length, konf: spalteBuchstabe(s), komm: spalteBuchstabe(s + 1), datum: d, warLeer: d === null });
+    }
+    if (!paare.length) return null;
+    var objectives = [], aktuell = null;
+    for (var r = kopfZeile + 1; r <= maxZeile + 10; r++) {
+      var nr = werte['A' + r];
+      if (nr === null || nr === undefined || nr === '') continue;
+      nr = String(nr).trim();
+      if (/^O\s*\d+$/i.test(nr)) {
+        aktuell = { nr: nr, zeile: r, krs: [] };
+        objectives.push(aktuell);
+      } else if (/^\d+[.,]\d+$/.test(nr) && aktuell) {
+        aktuell.krs.push({ nr: nr, zeile: r });
+      }
+    }
+    if (!objectives.length) return null;
+    return {
+      name: name, pfad: pfad, doc: doc, werte: werte, kopfZeile: kopfZeile, paare: paare, objectives: objectives,
+      titel: String(werte.A1 || ''), zyklus: String(werte.A2 || '')
+    };
+  }
+
+                                     
+
+  var zustand = {
+    quelle: null,                                                                               
+    stand: null,                                                                                   
+    dateiname: '',
+    mappe: null,
+    blatt: null,
+    paar: null,                                                               
+    aenderungen: new Map(),                                             
+    offenesKr: null,
+    detailsKr: null
+  };
+
+  function wert(ref) {
+    if (zustand.aenderungen.has(ref)) return zustand.aenderungen.get(ref);
+    var w = zustand.blatt.werte[ref];
+    return w === undefined ? null : w;
+  }
+  function textWert(ref) { var w = wert(ref); return w === null || w === undefined ? '' : String(w); }
+  function setzen(ref, w) {
+    var alt = zustand.blatt.werte[ref];
+    if (alt === undefined) alt = null;
+    var gleich = (alt === null || alt === '') ? (w === null || w === '') : String(alt) === String(w);
+    if (gleich) zustand.aenderungen.delete(ref); else zustand.aenderungen.set(ref, w);
+    leisteAktualisieren();
+  }
+  function paarDatum(p) { return kopfDatum(wert(p.konf + zustand.blatt.kopfZeile)); }
+
+                                                                               
+  function ciSetzen(spalte, zeile, w) {
+    var p = zustand.paar;
+    setzen(spalte + zeile, w);
+    var kopfRef = p.konf + zustand.blatt.kopfZeile;
+    var hatEintrag = zustand.blatt.objectives.some(function (o) {
+      return o.krs.some(function (kr) { return zustand.aenderungen.has(p.konf + kr.zeile) || zustand.aenderungen.has(p.komm + kr.zeile); });
+    });
+    if (p.warLeer) {
+      if (hatEintrag) setzen(kopfRef, isoZuSerie(document.getElementById('ci-datum').value));
+      else setzen(kopfRef, zustand.blatt.werte[kopfRef]);
+    }
+  }
+
+                                                                                           
+
+  var BIS = /^\s*bis zum n(ä|ae)chsten (ci|check-in)\s*:\s*/i;
+  function kommentarTeilen(k) {
+    var status = [], bis = [], ziel = status;
+    String(k || '').split(/\r?\n/).forEach(function (zeile) {
+      if (BIS.test(zeile)) { ziel = bis; zeile = zeile.replace(BIS, ''); }
+      else if (/^\s*status\s*:\s*/i.test(zeile) && ziel === status && !status.length) zeile = zeile.replace(/^\s*status\s*:\s*/i, '');
+      ziel.push(zeile);
+    });
+    return { status: status.join('\n').trim(), bis: bis.join('\n').trim() };
+  }
+  function kommentarBauen(status, bis) {
+    var teile = [];
+    status = status.trim(); bis = bis.trim();
+    if (status) teile.push(/^[A-Za-zÄÖÜäöü ]{2,20}:/.test(status) ? status : 'Status: ' + status);
+    if (bis) teile.push('Bis zum nächsten CI: ' + bis);
+    return teile.join('\n');
+  }
+
+                                     
+
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, klasse, text) { var e = document.createElement(tag); if (klasse) e.className = klasse; if (text !== undefined) e.textContent = text; return e; }
+  function kText(w) { return w === null || w === undefined || w === '' ? '' : String(w); }
+  function feld(w, gross, titel) {
+    var f = el('span', 'feld' + (gross ? ' gross' : ''), kText(w));
+    if (kText(w)) f.setAttribute('data-k', kText(w));
+    if (titel) f.title = titel;
+    return f;
+  }
+  function leerText(t) { return !t || PLATZHALTER.test(String(t).trim()); }
+
+  function paarWaehlen(iso) {
+    var b = zustand.blatt, serie = isoZuSerie(iso);
+    var treffer = b.paare.filter(function (p) { return paarDatum(p) === serie; })[0];
+    if (treffer) return treffer;
+    if (zustand.paar && zustand.paar.warLeer) return zustand.paar;
+    var letztes = -1;
+    b.paare.forEach(function (p, i) { if (!p.warLeer) letztes = i; });
+    return b.paare.slice(letztes + 1).filter(function (p) { return p.warLeer; })[0] || null;
+  }
+
+  function datumGeaendert() {
+    var iso = $('ci-datum').value;
+    if (!iso) return;
+    var alt = zustand.paar;
+    var neu = paarWaehlen(iso);
+    zustand.paar = neu;
+    if (neu && neu === alt && neu.warLeer) {
+                                                        
+      ciSetzen(neu.konf, zustand.blatt.kopfZeile + 1, wert(neu.konf + (zustand.blatt.kopfZeile + 1)));
+    }
+    ciInfo();
+    listeZeichnen();
+  }
+
+  function ciInfo() {
+    var p = zustand.paar, b = zustand.blatt, info = $('ci-info');
+    if (!p) {
+      info.textContent = 'Alle ' + b.paare.length + ' Check-in-Spalten sind belegt. Legt in Excel ein weiteres Pärchen an (siehe Blatt „Anleitung“) und öffnet die Datei neu.';
+      return;
+    }
+    var nr = p.index + 1;
+    if (!p.warLeer) info.textContent = 'Ihr ergänzt den Check-in vom ' + serieLang(p.datum) + ' (Spalte ' + nr + ' von ' + b.paare.length + ').';
+    else info.textContent = 'Neuer Check-in, wird Spalte ' + nr + ' von ' + b.paare.length + '.';
+  }
+
+  function vorherigesPaar(p) {
+    var b = zustand.blatt, liste = b.paare.filter(function (q) { return q.index < (p ? p.index : b.paare.length) && paarDatum(q) !== null; });
+    return liste;
+  }
+
+  function listeZeichnen() {
+    var b = zustand.blatt, liste = $('liste');
+    liste.textContent = '';
+    var frueher = vorherigesPaar(zustand.paar);
+    b.objectives.forEach(function (o) {
+      var block = el('div', 'objective');
+      var oz = el('div', 'o-zeile');
+      oz.appendChild(el('span', 'o-nr', o.nr));
+      var oText = el('textarea', 'still o-text');
+      oText.rows = 1;
+      oText.value = leerText(textWert('B' + o.zeile)) ? '' : textWert('B' + o.zeile);
+      oText.placeholder = 'Objective eintragen';
+      oText.setAttribute('aria-label', 'Objective ' + o.nr);
+      oText.addEventListener('input', function () { setzen('B' + o.zeile, oText.value); });
+      oz.appendChild(oText);
+      block.appendChild(oz);
+
+      var sichtbar = o.krs.filter(function (kr) { return !leerText(textWert('B' + kr.zeile)) || zustand.offenesKr === kr.zeile || hatCiWert(kr); });
+      sichtbar.forEach(function (kr) { block.appendChild(krZeichnen(o, kr, frueher)); });
+      var reserve = o.krs.filter(function (kr) { return sichtbar.indexOf(kr) < 0; });
+      if (reserve.length) {
+        var mehr = el('button', 'weg mehr-kr', '+ Key Result ergänzen');
+        mehr.type = 'button';
+        mehr.addEventListener('click', function () { zustand.offenesKr = reserve[0].zeile; listeZeichnen(); fokusKrText(reserve[0].zeile); });
+        block.appendChild(mehr);
+      }
+      liste.appendChild(block);
+    });
+  }
+
+  function hatCiWert(kr) {
+    var p = zustand.paar;
+    return p && (textWert(p.konf + kr.zeile) || textWert(p.komm + kr.zeile));
+  }
+
+  function fokusKrText(zeile) {
+    var f = document.querySelector('[data-zeile="' + zeile + '"] .kr-text-feld');
+    if (f) f.focus();
+  }
+
+  function krZeichnen(o, kr, frueher) {
+    var p = zustand.paar;
+    var wrap = el('div', 'kr' + (zustand.offenesKr === kr.zeile ? ' auf' : ''));
+    wrap.setAttribute('data-zeile', kr.zeile);
+
+    var zeile = el('button', 'kr-zeile');
+    zeile.type = 'button';
+    zeile.setAttribute('aria-expanded', zustand.offenesKr === kr.zeile ? 'true' : 'false');
+    zeile.appendChild(el('span', 'kr-nr', kr.nr));
+    var t = textWert('B' + kr.zeile);
+    zeile.appendChild(el('span', 'kr-text' + (leerText(t) ? ' leer' : ''), leerText(t) ? 'Neues Key Result' : t));
+    zeile.appendChild(el('span', 'kr-owner', textWert('C' + kr.zeile)));
+    var verlauf = el('span', 'verlauf');
+    frueher.forEach(function (q) { verlauf.appendChild(feld(wert(q.konf + kr.zeile), false, serieLang(paarDatum(q)))); });
+    zeile.appendChild(verlauf);
+    var jetzt = feld(p ? wert(p.konf + kr.zeile) : null, true, 'Dieser Check-in');
+    jetzt.classList.add('jetzt');
+    zeile.appendChild(jetzt);
+    var pfeil = el('span', 'pfeil');
+    pfeil.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+    zeile.appendChild(pfeil);
+    zeile.title = zustand.offenesKr === kr.zeile ? 'Zuklappen (Esc)' : 'Aufklappen';
+    zeile.addEventListener('click', function () {
+      zustand.offenesKr = zustand.offenesKr === kr.zeile ? null : kr.zeile;
+      listeZeichnen();
+      var offen = document.querySelector('[data-zeile="' + kr.zeile + '"]');
+      if (offen && zustand.offenesKr) offen.scrollIntoView({ block: 'nearest' });
+    });
+    wrap.appendChild(zeile);
+
+    if (zustand.offenesKr === kr.zeile) wrap.appendChild(krOffen(o, kr, frueher, jetzt));
+    return wrap;
+  }
+
+  function krOffen(o, kr, frueher, jetztFeld) {
+    var p = zustand.paar;
+    var box = el('div', 'kr-offen');
+
+                                                                                           
+    var letzte = frueher.slice().reverse().filter(function (q) { return textWert(q.komm + kr.zeile) || textWert(q.konf + kr.zeile); })[0];
+    if (letzte) {
+      var vorher = el('div', 'vorher');
+      var kopf = el('div', 'vorher-kopf');
+      kopf.appendChild(el('span', null, 'Beim letzten Check-in, ' + serieLang(paarDatum(letzte))));
+      vorher.appendChild(kopf);
+      var alt = kommentarTeilen(textWert(letzte.komm + kr.zeile));
+      var spalten = el('div', 'zwei');
+      [['Stand', alt.status], ['Vorgenommen bis heute', alt.bis]].forEach(function (s) {
+        var d = el('div');
+        d.appendChild(el('div', 'etikett', s[0]));
+        d.appendChild(el('div', 'alt-text' + (s[1] ? '' : ' nichts'), s[1] || 'nichts notiert'));
+        spalten.appendChild(d);
+      });
+      vorher.appendChild(spalten);
+      box.appendChild(vorher);
+    }
+
+    if (p) {
+      var heute = el('div', 'heute');
+      heute.appendChild(el('div', 'etikett', 'Konfidenz heute: Wie wahrscheinlich erreicht ihr das Key Result bis zum Ende des Zyklus?'));
+      var reihe = el('div', 'konfidenz');
+      KONFIDENZ.forEach(function (k) {
+        var bt = el('button');
+        bt.type = 'button';
+        bt.setAttribute('data-wert', k.wert);
+        bt.appendChild(el('b', null, k.wert));
+        bt.appendChild(el('small', null, k.wort));
+        if (kText(wert(p.konf + kr.zeile)) === k.wert) bt.classList.add('an');
+        bt.addEventListener('click', function () {
+          var schonAn = bt.classList.contains('an');
+          Array.prototype.forEach.call(reihe.children, function (x) { x.classList.remove('an'); });
+          var neu = schonAn ? null : (k.wert === '✓' ? '✓' : Number(k.wert));
+          if (!schonAn) bt.classList.add('an');
+          ciSetzen(p.konf, kr.zeile, neu);
+          jetztFeld.textContent = kText(neu);
+          if (neu === null) jetztFeld.removeAttribute('data-k'); else jetztFeld.setAttribute('data-k', kText(neu));
+          if (neu === '✓' && textWert('D' + kr.zeile) !== 'abgeschlossen') {
+            setzen('D' + kr.zeile, 'abgeschlossen');
+            var sel = box.querySelector('select'); if (sel) sel.value = 'abgeschlossen';
+          }
+        });
+        reihe.appendChild(bt);
+      });
+      heute.appendChild(reihe);
+
+      var teile = kommentarTeilen(textWert(p.komm + kr.zeile));
+      var texte = el('div', 'zwei texte');
+      var felder = {};
+      [['status', 'Stand heute'], ['bis', 'Bis zum nächsten Check-in']].forEach(function (f) {
+        var l = el('label');
+        l.appendChild(el('div', 'etikett', f[1]));
+        var ta = el('textarea');
+        ta.value = teile[f[0]];
+        ta.placeholder = f[0] === 'status' ? 'Wo steht ihr? Eine Zahl, ein Satz.' : 'Was nehmt ihr euch vor? Darf auch leer bleiben.';
+        felder[f[0]] = ta;
+        l.appendChild(ta);
+        texte.appendChild(l);
+      });
+      function kommentarAktualisieren() {
+        ciSetzen(p.komm, kr.zeile, kommentarBauen(felder.status.value, felder.bis.value));
+      }
+      felder.status.addEventListener('input', kommentarAktualisieren);
+      felder.bis.addEventListener('input', kommentarAktualisieren);
+      heute.appendChild(texte);
+      box.appendChild(heute);
+    }
+
+                                                                               
+    var stamm = el('div', 'stamm');
+    stamm.hidden = !(zustand.detailsKr === kr.zeile || leerText(textWert('B' + kr.zeile)));
+    var lt = el('label'); lt.appendChild(el('span', null, 'Key Result'));
+    var krText = el('textarea', 'still kr-text-feld');
+    krText.rows = 1;
+    krText.value = leerText(textWert('B' + kr.zeile)) ? '' : textWert('B' + kr.zeile);
+    krText.placeholder = 'Key Result eintragen';
+    krText.addEventListener('input', function () {
+      setzen('B' + kr.zeile, krText.value);
+      var anzeige = box.parentNode.querySelector('.kr-text');
+      anzeige.textContent = krText.value || 'Neues Key Result';
+      anzeige.classList.toggle('leer', !krText.value);
+    });
+    lt.appendChild(krText); stamm.appendChild(lt);
+
+    var lo = el('label'); lo.appendChild(el('span', null, 'Owner'));
+    var owner = el('input', 'still');
+    owner.value = textWert('C' + kr.zeile);
+    owner.placeholder = 'Name';
+    owner.addEventListener('input', function () { setzen('C' + kr.zeile, owner.value); box.parentNode.querySelector('.kr-owner').textContent = owner.value; });
+    lo.appendChild(owner); stamm.appendChild(lo);
+
+    var ls = el('label'); ls.appendChild(el('span', null, 'Status'));
+    var sel = el('select');
+    sel.appendChild(new Option('', ''));
+    STATUS.forEach(function (s) { sel.appendChild(new Option(s, s)); });
+    sel.value = textWert('D' + kr.zeile);
+    sel.addEventListener('change', function () { setzen('D' + kr.zeile, sel.value); });
+    ls.appendChild(sel); stamm.appendChild(ls);
+
+    var alle = [];
+    zustand.blatt.objectives.forEach(function (ob) { ob.krs.forEach(function (k) { if (!leerText(textWert('B' + k.zeile))) alle.push(k); }); });
+    var pos = alle.indexOf(kr);
+    var naechstes = pos >= 0 ? alle[pos + 1] : null;
+    var fuss = el('div', 'fuss');
+    var details = symbolKnopf('stift', 'Key Result, Owner oder Status ändern');
+    details.hidden = !stamm.hidden;
+    details.addEventListener('click', function () {
+      zustand.detailsKr = kr.zeile;
+      stamm.hidden = false;
+      details.hidden = true;
+      krText.focus();
+    });
+    fuss.appendChild(details);
+    if (!leerText(textWert('B' + kr.zeile))) {
+      var loeschen = symbolKnopf('papierkorb', 'Key Result löschen');
+      loeschen.addEventListener('click', function () { fuss.hidden = true; frage.hidden = false; frage.querySelector('button').focus(); });
+      fuss.appendChild(loeschen);
+    }
+    var frage = el('div', 'fuss loeschfrage');
+    frage.hidden = true;
+    frage.appendChild(el('span', null, kr.nr + ' mit allen bisherigen Check-ins löschen?'));
+    var ja = el('button', 'knopf rand', 'Löschen');
+    ja.type = 'button';
+    ja.addEventListener('click', function () { krLoeschen(kr); });
+    var nein = el('button', 'weg', 'Abbrechen');
+    nein.type = 'button';
+    nein.addEventListener('click', function () { frage.hidden = true; fuss.hidden = false; });
+    frage.appendChild(ja);
+    frage.appendChild(nein);
+    var wb = el('button', 'knopf rand');
+    wb.type = 'button';
+    wb.textContent = naechstes ? 'Weiter zu ' + naechstes.nr : 'Fertig';
+    wb.addEventListener('click', function () {
+      zustand.offenesKr = naechstes ? naechstes.zeile : null;
+      listeZeichnen();
+      var ziel = document.querySelector('[data-zeile="' + (naechstes ? naechstes.zeile : kr.zeile) + '"]');
+      if (ziel) ziel.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+    fuss.appendChild(wb);
+    if (leerText(textWert('B' + kr.zeile))) { stamm.classList.add('oben'); box.insertBefore(stamm, box.firstChild); }
+    else box.appendChild(stamm);
+    box.appendChild(fuss);
+    box.appendChild(frage);
+    return box;
+  }
+
+  var SYMBOLE = {
+    stift: '<path d="M10.5 2.5l3 3L6 13H3v-3z"/><path d="M9 4l3 3"/>',
+    papierkorb: '<path d="M2.5 4.5h11"/><path d="M6 4.5V2.5h4v2"/><path d="M4 4.5l.8 9h6.4l.8-9"/><path d="M6.8 7v4.5M9.2 7v4.5"/>'
+  };
+  function symbolKnopf(name, text) {
+    var b = el('button', 'symbol');
+    b.type = 'button';
+    b.title = text;
+    b.setAttribute('aria-label', text);
+    b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' + SYMBOLE[name] + '</svg>';
+    return b;
+  }
+
+                                                                                                  
+  function krLoeschen(kr) {
+    var b = zustand.blatt;
+    setzen('B' + kr.zeile, null);
+    setzen('C' + kr.zeile, null);
+    setzen('D' + kr.zeile, null);
+    b.paare.forEach(function (p) {
+      if (p === zustand.paar) { ciSetzen(p.konf, kr.zeile, null); ciSetzen(p.komm, kr.zeile, null); }
+      else { setzen(p.konf + kr.zeile, null); setzen(p.komm + kr.zeile, null); }
+    });
+    zustand.offenesKr = null;
+    listeZeichnen();
+  }
+
+                                                                        
+  document.querySelectorAll('summary').forEach(function (sm) { sm.addEventListener('mousedown', function (e) { e.preventDefault(); }); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !zustand.offenesKr || $('arbeit').hidden) return;
+    var zeile = zustand.offenesKr;
+    zustand.offenesKr = null;
+    listeZeichnen();
+    var z = document.querySelector('[data-zeile="' + zeile + '"] .kr-zeile');
+    if (z) z.focus();
+  });
+
+  function legendeZeichnen() {
+    var l = $('legende');
+    l.textContent = '';
+    KONFIDENZ.forEach(function (k) { var s = el('span'); s.appendChild(feld(k.wert)); s.appendChild(document.createTextNode(k.wort)); l.appendChild(s); });
+  }
+
+  function leisteAktualisieren() {
+    var n = zustand.aenderungen.size;
+    var stand = $('stand');
+    if (n) leisteMeldung('');
+    stand.textContent = n ? (n === 1 ? '1 Zelle geändert, noch nicht gespeichert' : n + ' Zellen geändert, noch nicht gespeichert') : 'Alles gespeichert';
+    stand.classList.toggle('offen', n > 0);
+    $('speichern').disabled = n === 0;
+  }
+
+  function blattZeigen(index) {
+    zustand.blatt = zustand.mappe.blaetter[index];
+    zustand.aenderungen = new Map();
+    zustand.offenesKr = null;
+    zustand.paar = null;
+    $('titel').textContent = zustand.blatt.titel || zustand.blatt.name;
+    $('zyklus').textContent = zustand.blatt.zyklus;
+    var heute = heuteIso();
+    $('ci-datum').value = heute;
+    zustand.paar = paarWaehlen(heute);
+    ciInfo();
+    legendeZeichnen();
+    listeZeichnen();
+    leisteAktualisieren();
+  }
+
+                                    
+
+  function startMeldung(t) { $('start-meldung').textContent = t; }
+  function leisteMeldung(t, knoepfe, art) {
+    var m = $('leiste-meldung');
+    m.textContent = t || '';
+    m.classList.toggle('info', art === 'info');
+    (knoepfe || []).forEach(function (k) { var b = el('button', null, k[0]); b.type = 'button'; b.addEventListener('click', k[1]); m.appendChild(b); });
+  }
+
+  async function dateiLaden(name, puffer, quelle, stand) {
+    try {
+      var mappe = await mappeLesen(puffer);
+      if (!mappe.blaetter.length) {
+        startMeldung('In dieser Datei steckt kein Blatt im Format der OKR-Tracking-Vorlage. Gesucht wird eine Spalte „Nr.“ mit O1, 1.1, 1.2 … und daneben Check-in-Pärchen aus Konfidenz und „Kommentar“.');
+        return false;
+      }
+      zustand.quelle = quelle;
+      zustand.stand = stand;
+      zustand.dateiname = name;
+      zustand.mappe = mappe;
+      $('dateiname').textContent = name;
+      var sel = $('blatt');
+      sel.textContent = '';
+      mappe.blaetter.forEach(function (b, i) { sel.appendChild(new Option(b.name, i)); });
+      sel.value = 0;
+      sel.parentNode.hidden = mappe.blaetter.length < 2;
+      $('start').hidden = true;
+      $('arbeit').hidden = false;
+      $('leiste').hidden = false;
+      var titel = { datei: 'In die Datei speichern', sp: 'In SharePoint speichern', download: 'Aktualisierte Datei herunterladen' }[quelle.art];
+      $('speichern').textContent = titel;
+      $('kopie').hidden = quelle.art === 'download';
+      leisteMeldung('');
+      blattZeigen(0);
+      window.scrollTo(0, 0);
+      return true;
+    } catch (e) {
+      console.error(e);
+      startMeldung('Diese Datei lässt sich nicht lesen. Ist es eine .xlsx-Datei? Ältere .xls-Dateien bitte vorher in Excel als .xlsx speichern.');
+      return false;
+    }
+  }
+
+  async function griffLaden(griff) {
+    var f = await griff.getFile();
+    return dateiLaden(f.name, await f.arrayBuffer(), { art: 'datei', griff: griff }, f.lastModified);
+  }
+  async function dateiOhneGriff(f) {
+    return dateiLaden(f.name, await f.arrayBuffer(), { art: 'download' }, null);
+  }
+
+  async function oeffnen() {
+    startMeldung('');
+    if (window.showOpenFilePicker) {
+      try {
+        var griffe = await window.showOpenFilePicker({ types: [{ description: 'Excel-Tabelle', accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] } }] });
+        await griffLaden(griffe[0]);
+      } catch (e) {
+        if (e.name !== 'AbortError') { console.error(e); $('datei-input').click(); }
+      }
+    } else {
+      $('datei-input').click();
+    }
+  }
+
+                                                                                                                                       
+
+  var sp = null;                     
+  var JSON_SP = 'application/json;odata=verbose';
+
+                                                                                                                               
+  function spParam(pfad) { return "@p='" + encodeURIComponent(pfad.replace(/'/g, "''")) + "'"; }
+  function spDatei(pfad, rest, abfrage) { return sp.web + '/_api/web/GetFileByServerRelativeUrl' + '(@p)' + (rest || '') + '?' + (abfrage ? abfrage + '&' : '') + spParam(pfad); }
+
+  async function spErkennen() {
+    if (!/^https?:$/.test(location.protocol)) return null;
+    if (/(^|\.)okr-werkstatt\.org$|\.github\.io$/.test(location.hostname)) return null;                                            
+    var pfad = decodeURIComponent(location.pathname);
+    var ordner = pfad.slice(0, pfad.lastIndexOf('/'));
+    var teile = ordner.split('/');
+    for (var i = teile.length; i >= 1 && i > teile.length - 8; i--) {
+      var basis = teile.slice(0, i).join('/');
+      try {
+        var r = await fetch(encodeURI(basis) + '/_api/contextinfo', { method: 'POST', headers: { Accept: JSON_SP }, credentials: 'same-origin' });
+        if (!r.ok) continue;
+        var info = (await r.json()).d.GetContextWebInformation;
+        return { web: info.WebFullUrl.replace(/\/$/, ''), ordner: ordner };
+      } catch (e) {                                        }
+    }
+    return null;
+  }
+
+  async function spDigest() {
+    var r = await fetch(sp.web + '/_api/contextinfo', { method: 'POST', headers: { Accept: JSON_SP }, credentials: 'same-origin' });
+    if (!r.ok) throw new Error('digest ' + r.status);
+    return (await r.json()).d.GetContextWebInformation.FormDigestValue;
+  }
+
+  async function spStand(pfad) {
+    var r = await fetch(spDatei(pfad, '', '$select=ETag,TimeLastModified'), { headers: { Accept: JSON_SP }, credentials: 'same-origin' });
+    if (!r.ok) throw new Error('stand ' + r.status);
+    var d = (await r.json()).d;
+    return d.ETag || d.TimeLastModified;
+  }
+
+  async function spListeZeigen() {
+    var r = await fetch(sp.web + '/_api/web/GetFolderByServerRelativeUrl' + '(@p)/Files?$select=Name,ServerRelativeUrl,TimeLastModified&' + spParam(sp.ordner), { headers: { Accept: JSON_SP }, credentials: 'same-origin' });
+    if (!r.ok) throw new Error('liste ' + r.status);
+    var dateien = (await r.json()).d.results.filter(function (f) { return /\.xlsx$/i.test(f.Name); });
+    dateien.sort(function (a, b) { return a.Name.localeCompare(b.Name, 'de'); });
+    var ziel = $('sp-dateien');
+    ziel.textContent = '';
+    if (!dateien.length) {
+      ziel.appendChild(el('p', 'sp-leer', 'Hier liegt noch keine Excel. Ladet eure Tracking-Tabelle in diesen Ordner hoch. Ladet dann diese Seite neu.'));
+    }
+    dateien.forEach(function (f) {
+      var b = el('button', 'sp-datei');
+      b.type = 'button';
+      b.appendChild(el('span', 'name', f.Name));
+      var d = new Date(f.TimeLastModified);
+      b.appendChild(el('span', 'wert', isNaN(d) ? '' : 'geändert am ' + d.toLocaleDateString('de-DE')));
+      b.appendChild(el('span', 'los', 'öffnen'));
+      b.addEventListener('click', function () { spOeffnen(f.ServerRelativeUrl, f.Name); });
+      ziel.appendChild(b);
+    });
+    $('sp-bereich').hidden = false;
+    $('oeffnen').className = 'weg';
+    $('ablage').hidden = true;
+    $('oeffnen').textContent = 'Andere Datei vom Rechner öffnen';
+  }
+
+  async function spOeffnen(pfad, name) {
+    startMeldung('');
+    try {
+      var stand = await spStand(pfad);
+      var r = await fetch(spDatei(pfad, '/$value'), { credentials: 'same-origin' });
+      if (!r.ok) throw new Error('lesen ' + r.status);
+      await dateiLaden(name, await r.arrayBuffer(), { art: 'sp', pfad: pfad }, stand);
+    } catch (e) {
+      console.error(e);
+      startMeldung('Die Datei ließ sich nicht aus SharePoint laden. Habt ihr Leserechte für diesen Ordner?');
+    }
+  }
+
+  async function spSchreiben(pfad, blob) {
+    var r = await fetch(spDatei(pfad, '/$value'), {
+      method: 'POST',
+      headers: { Accept: JSON_SP, 'X-HTTP-Method': 'PUT', 'X-RequestDigest': await spDigest() },
+      body: blob,
+      credentials: 'same-origin'
+    });
+    if (!r.ok) { var f = new Error('schreiben ' + r.status); f.status = r.status; throw f; }
+  }
+
+  function zumStart() {
+    zustand.aenderungen.clear();
+    leisteAktualisieren();
+    $('arbeit').hidden = true;
+    $('leiste').hidden = true;
+    $('start').hidden = false;
+    startMeldung('');
+    if (sp) spListeZeigen().catch(function (e) { console.error(e); });
+    window.scrollTo(0, 0);
+  }
+
+  function verlassenErlaubt() {
+    return zustand.aenderungen.size === 0;
+  }
+
+  $('oeffnen').addEventListener('click', oeffnen);
+  $('andere').addEventListener('click', function () {
+    if (!verlassenErlaubt()) {
+      leisteMeldung('Es gibt ungespeicherte Änderungen.', [['Verwerfen und andere Datei öffnen', zumStart]]);
+      return;
+    }
+    zumStart();
+  });
+  $('datei-input').addEventListener('change', function () {
+    var f = this.files[0];
+    if (f) dateiOhneGriff(f);
+    this.value = '';
+  });
+  $('blatt').addEventListener('change', function () {
+    var sel = this;
+    if (!verlassenErlaubt()) {
+      var zurueck = zustand.mappe.blaetter.indexOf(zustand.blatt);
+      leisteMeldung('Erst speichern, dann das Blatt wechseln. Sonst gehen die Änderungen verloren.', [['Änderungen verwerfen und wechseln', function () { var z = +sel.dataset.ziel; zustand.aenderungen.clear(); sel.value = z; blattZeigen(z); leisteMeldung(''); }]]);
+      sel.dataset.ziel = sel.value;
+      sel.value = zurueck;
+      return;
+    }
+    blattZeigen(+sel.value);
+  });
+  $('ci-datum').addEventListener('change', datumGeaendert);
+
+  var ablage = $('ablage');
+  ['dragenter', 'dragover'].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); ablage.classList.add('drueber'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { document.addEventListener(t, function (e) { e.preventDefault(); if (t === 'drop' || e.target === document.documentElement) ablage.classList.remove('drueber'); }); });
+  document.addEventListener('drop', async function (e) {
+    if ($('start').hidden) return;
+    var item = e.dataTransfer.items && e.dataTransfer.items[0];
+    var griff = null;
+    if (item && item.getAsFileSystemHandle) {
+      try { griff = await item.getAsFileSystemHandle(); } catch (x) { griff = null; }
+    }
+    if (griff && griff.kind === 'file') await griffLaden(griff);
+    else if (e.dataTransfer.files[0]) await dateiOhneGriff(e.dataTransfer.files[0]);
+  });
+
+  window.addEventListener('beforeunload', function (e) {
+    if (zustand.aenderungen.size) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+                                       
+
+  function zelleSetzen(doc, ref, w) {
+    var p = zelleTeilen(ref);
+    var daten = doc.getElementsByTagNameNS(NS, 'sheetData')[0];
+    var zeile = kinder(daten, 'row').filter(function (r) { return +r.getAttribute('r') === p.zeile; })[0];
+    if (!zeile) {
+      zeile = doc.createElementNS(NS, 'row');
+      zeile.setAttribute('r', p.zeile);
+      var danach = kinder(daten, 'row').filter(function (r) { return +r.getAttribute('r') > p.zeile; })[0];
+      daten.insertBefore(zeile, danach || null);
+    }
+    var c = kinder(zeile, 'c').filter(function (x) { return x.getAttribute('r') === ref; })[0];
+    if (!c) {
+      c = doc.createElementNS(NS, 'c');
+      c.setAttribute('r', ref);
+      var spaeter = kinder(zeile, 'c').filter(function (x) { return zelleTeilen(x.getAttribute('r')).spalte > p.spalte; })[0];
+      zeile.insertBefore(c, spaeter || null);
+    }
+                                                                 
+    Array.prototype.slice.call(c.childNodes).forEach(function (k) { c.removeChild(k); });
+    c.removeAttribute('t');
+    if (w === null || w === '' || w === undefined) return;
+    if (typeof w === 'number') {
+      var v = doc.createElementNS(NS, 'v');
+      v.textContent = String(w);
+      c.appendChild(v);
+    } else {
+      c.setAttribute('t', 'inlineStr');
+      var is = doc.createElementNS(NS, 'is');
+      var t = doc.createElementNS(NS, 't');
+      t.setAttributeNS('http://www.w3.org/XML/1998/namespace', 'xml:space', 'preserve');
+      t.textContent = String(w);
+      is.appendChild(t);
+      c.appendChild(is);
+    }
+  }
+
+  async function dateiBauen() {
+    var b = zustand.blatt;
+    var doc = b.doc.cloneNode(true);
+    zustand.aenderungen.forEach(function (w, ref) { zelleSetzen(doc, ref, w); });
+    var text = new XMLSerializer().serializeToString(doc);
+    if (!/^<\?xml/.test(text)) text = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n' + text;
+    var geaendert = new Map();
+    geaendert.set(b.pfad, new TextEncoder().encode(text));
+    return zipSchreiben(zustand.mappe.eintraege, geaendert);
+  }
+
+  async function nachSpeichern(blob) {
+                                                                                         
+    var offen = zustand.offenesKr, iso = $('ci-datum').value, blattName = zustand.blatt.name;
+    var mappe = await mappeLesen(await blob.arrayBuffer());
+    zustand.mappe = mappe;
+    var index = Math.max(0, mappe.blaetter.findIndex(function (x) { return x.name === blattName; }));
+    blattZeigen(index);
+    $('ci-datum').value = iso;
+    zustand.paar = paarWaehlen(iso);
+    zustand.offenesKr = offen;
+    ciInfo();
+    listeZeichnen();
+  }
+
+                                                                                                         
+  var adresseAnlegen = URL.createObjectURL.bind(URL);
+  var adresseFreigeben = URL.revokeObjectURL.bind(URL);
+
+  function herunterladen(blob, name) {
+    var a = document.createElement('a');
+    a.href = adresseAnlegen(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { adresseFreigeben(a.href); a.remove(); }, 2000);
+  }
+
+  async function quelleStand(q) {
+    if (q.art === 'datei') return (await q.griff.getFile()).lastModified;
+    if (q.art === 'sp') return spStand(q.pfad);
+    return null;
+  }
+
+  async function quelleSchreiben(q, blob) {
+    if (q.art === 'datei') {
+      var schreiber = await q.griff.createWritable();
+      await schreiber.write(blob);
+      await schreiber.close();
+    } else if (q.art === 'sp') {
+      await spSchreiben(q.pfad, blob);
+    }
+  }
+
+  function fehlerText(q, e) {
+    if (q.art === 'sp') {
+      if (e.status === 423) return 'Die Datei ist gerade gesperrt. Vielleicht hat sie jemand in Excel geöffnet. Schließt sie dort und versucht es noch einmal.';
+      if (e.status === 403 || e.status === 401) return 'Ihr habt keine Schreibrechte für diese Datei. Fragt die Person, die den Ordner verwaltet.';
+      return 'Speichern in SharePoint hat nicht geklappt' + (e.status ? ' (Fehler ' + e.status + ')' : '') + '. Muss die Datei vielleicht erst ausgecheckt werden?';
+    }
+    return 'Speichern hat nicht geklappt. Meist ist die Datei gerade in Excel geöffnet. Schließt sie dort und versucht es noch einmal.';
+  }
+
+  async function speichern(trotzdem) {
+    leisteMeldung('');
+    var q = zustand.quelle;
+    var blob;
+    try { blob = await dateiBauen(); } catch (e) { console.error(e); leisteMeldung('Beim Zusammenbauen der Datei ist etwas schiefgegangen. Nichts wurde überschrieben.'); return; }
+    if (q.art === 'download') {
+      herunterladen(blob, zustand.dateiname);
+      await nachSpeichern(blob);
+      leisteMeldung('Die aktualisierte Datei liegt in euren Downloads. Legt sie wieder an ihren Platz und ersetzt dort die alte.', null, 'info');
+      return;
+    }
+    try {
+      if (q.art === 'datei' && q.griff.requestPermission && (await q.griff.requestPermission({ mode: 'readwrite' })) !== 'granted') {
+        leisteMeldung('Ohne Schreiberlaubnis kann das Werkzeug nicht in die Datei speichern.', [['Stattdessen herunterladen', function () { herunterladen(blob, zustand.dateiname); }]]);
+        return;
+      }
+      if (!trotzdem && (await quelleStand(q)) !== zustand.stand) {
+        leisteMeldung('Die Datei wurde seit dem Öffnen verändert, vielleicht von jemand anderem. Wer jetzt speichert, überschreibt diese Änderungen.', [
+          ['Trotzdem überschreiben', function () { speichern(true); }],
+          ['Meinen Stand als Kopie herunterladen', function () { herunterladen(blob, zustand.dateiname.replace(/\.xlsx$/i, '') + ' (mein Stand).xlsx'); }]
+        ]);
+        return;
+      }
+      await quelleSchreiben(q, blob);
+      zustand.stand = await quelleStand(q);
+      await nachSpeichern(blob);
+      leisteMeldung('');
+      $('stand').textContent = 'Gespeichert um ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      console.error(e);
+      leisteMeldung(fehlerText(q, e), [
+        ['Noch einmal', function () { speichern(trotzdem); }],
+        ['Stattdessen herunterladen', function () { herunterladen(blob, zustand.dateiname); }]
+      ]);
+    }
+  }
+
+  $('speichern').addEventListener('click', function () { speichern(false); });
+  spErkennen().then(function (gefunden) {
+    sp = gefunden;
+    if (sp) return spListeZeigen();
+  }).catch(function (e) { console.error(e); });
+
+  $('kopie').addEventListener('click', async function () {
+    try { herunterladen(await dateiBauen(), zustand.dateiname.replace(/\.xlsx$/i, '') + ' (Kopie).xlsx'); } catch (e) { console.error(e); }
+  });
+})();
+</script>
+
+<script>(function(){if(location.protocol!=='https:'||!navigator.sendBeacon)return;var h=location.hostname,r='';try{r=new URL(document.referrer).hostname}catch(e){}var aussen=r!==h;navigator.sendBeacon('https://aufrufe.julia-a61.workers.dev/hit',JSON.stringify({s:'okr-werkstatt',p:location.pathname,r:aussen?r:'',e:aussen?1:0,w:innerWidth}))})();</script>
+</body>
+</html>

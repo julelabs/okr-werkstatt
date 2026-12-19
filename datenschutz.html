@@ -29,6 +29,7 @@
   <h2>Was diese Website verarbeitet</h2>
   <p>Die OKR-Werkstatt ist eine statische Website. Sie setzt keine Cookies und verwendet kein Werbetracking. Damit Julia Breyer sieht, welche Seiten gelesen werden, zählt die Website Seitenaufrufe, ohne Besucherinnen und Besucher wiederzuerkennen (siehe „Reichweitenmessung“).</p>
   <p>Der interaktive Lernpfad speichert den gewählten Lernstand ausschließlich lokal im Browser (<code>localStorage</code>). Diese Angaben werden nicht an Julia Breyer übertragen. Sie können durch das Löschen der Website-Daten im Browser oder über die Funktion „Pfad wechseln“ entfernt werden.</p>
+  <p>Das Check-in-Werkzeug liest und schreibt die Excel-Datei, die du auswählst, ausschließlich in deinem Browser. Die Datei und ihre Inhalte werden weder an Julia Breyer noch an einen anderen Server übertragen. Das Werkzeug speichert auch nichts im Browser.</p>
 
   <h2>Reichweitenmessung</h2>
   <p>Beim Öffnen einer Seite sendet dein Browser eine kurze Meldung an einen Zähldienst von Julia Breyer, der bei Cloudflare betrieben wird (Cloudflare Workers). Gespeichert werden: die aufgerufene Unterseite, Datum und Uhrzeit, die Website, von der du gekommen bist (nur ihr Name, zum Beispiel google.com), eine grobe Geräteklasse aus der Fensterbreite (Rechner, Tablet oder Handy) und das Land, das Cloudflare aus der Verbindung ableitet.</p>
@@ -46,7 +47,7 @@
   <p>Der OKRKritikBot 3000 ist ein Text (Prompt), den du auf dieser Website kopierst und in einen Chat-Assistenten deiner Wahl einfügst. Die Website stellt dabei keine Verbindung zu einem KI-Dienst her. Der Knopf „Prompt kopieren“ legt den Text nur in die Zwischenablage deines Geräts, es werden keine Daten übertragen. Erst wenn du den Prompt in einen Chat-Assistenten einfügst, verarbeitet dessen Anbieter deine Eingaben. Für diese Verarbeitung ist der jeweilige Anbieter verantwortlich. Bitte gib dort keine vertraulichen oder personenbezogenen Informationen ein.</p>
 
   <h2>Downloads</h2>
-  <p>Die angebotenen PDF- und Excel-Dateien werden direkt von dieser Website bereitgestellt. Beim Download fallen dieselben technisch notwendigen Verbindungsdaten an wie beim übrigen Seitenaufruf.</p>
+  <p>Die angebotenen PDF-, Excel- und ZIP-Dateien werden direkt von dieser Website bereitgestellt. Beim Download fallen dieselben technisch notwendigen Verbindungsdaten an wie beim übrigen Seitenaufruf.</p>
 
   <h2>Kontaktaufnahme</h2>
   <p>Wenn du per E-Mail Kontakt aufnimmst, werden deine Angaben zur Bearbeitung der Anfrage verarbeitet. Die Daten werden nicht ohne deine Einwilligung weitergegeben und gelöscht, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
@@ -62,7 +63,7 @@
     <span class="legal-footer-links"><a href="impressum.html">Impressum</a></span>
   </div>
 </footer>
-<!-- Aufrufzählung ohne Cookies, siehe Datenschutz -->
+
 <script>(function(){if(location.protocol!=='https:'||!navigator.sendBeacon)return;var h=location.hostname,r='';try{r=new URL(document.referrer).hostname}catch(e){}var aussen=r!==h;navigator.sendBeacon('https://aufrufe.julia-a61.workers.dev/hit',JSON.stringify({s:'okr-werkstatt',p:location.pathname,r:aussen?r:'',e:aussen?1:0,w:innerWidth}))})();</script>
 </body>
 </html>
