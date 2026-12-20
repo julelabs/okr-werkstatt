@@ -722,12 +722,14 @@
                    
                                                                            
   .print-materials,
-  .print-moderation { display: none; }
+  .print-moderation,
+  .print-lizenz { display: none; }
 
   @media print {
     @page { margin: 13mm; size: A4 portrait; }
     * { box-shadow: none !important; text-shadow: none !important; }
     body { background: #fff; color: #111; font-size: 10.5pt; }
+    .print-lizenz { display: block; margin-top: 5mm; font-size: 8pt; color: #333; break-inside: avoid; }
 
     nav.top,
     .header-actions,
@@ -983,11 +985,12 @@
     </div>
   </section>
 </main>
+<p class="print-lizenz">Julia Breyer · okr-werkstatt.org · Werkzeug: CC BY-NC 4.0 · creativecommons.org/licenses/by-nc/4.0/</p>
 
 <footer class="legal-footer">
   <div class="legal-footer-inner">
     <span>Privat entwickeltes, unabhängiges Projekt. Kein offizielles Angebot einer Behörde oder öffentlichen Stelle. Feedback gerne an <a href="mailto:kontakt@okr-werkstatt.org">kontakt@okr-werkstatt.org</a>.</span>
-    <span class="legal-footer-links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+    <span class="legal-footer-links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html#lizenz">Nutzung und Lizenz (CC BY-NC 4.0)</a></span>
   </div>
 </footer>
 
@@ -1990,6 +1993,7 @@
       if (slot.notes) lines.push(slot.notes);
       if (slot.materials) lines.push('', 'Material:', slot.materials.split('\n').map(function(item) { return '- ' + item; }).join('\n'));
     });
+    lines.push('', 'Ablaufplaner: Julia Breyer · OKR-Werkstatt · Werkzeug unter [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) · https://www.okr-werkstatt.org/');
     return lines.join('\n');
   }
 

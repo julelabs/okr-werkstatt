@@ -3,26 +3,10 @@
                                                                   
 
 @font-face {
-  font-family: 'BundesSans';
-  src: url('../assets/fonts/BundesSans-Web-Regular.woff2') format('woff2'),
-       url('../assets/fonts/BundesSans-Web-Regular.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
   font-family: 'Open Sans';
   src: url('../assets/fonts/OpenSans-Variable.ttf') format('truetype');
   font-weight: 300 800;
   font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'BundesSans';
-  src: url('../assets/fonts/BundesSans-Web-RegularItalic.woff2') format('woff2'),
-       url('../assets/fonts/BundesSans-Web-RegularItalic.woff') format('woff');
-  font-weight: 400;
-  font-style: italic;
   font-display: swap;
 }
 
@@ -54,7 +38,7 @@
 
             
   --display: 'Open Sans', system-ui, sans-serif;
-  --body:    'BundesSans', 'Open Sans', system-ui, sans-serif;
+  --body:    'Open Sans', system-ui, sans-serif;
 
                                      
   --accent:      var(--minze);
